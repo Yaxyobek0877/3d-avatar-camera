@@ -80,8 +80,9 @@ const App = (window.App = {
 App.loadVRM = function (url, onDone) {
   const loader = new THREE.GLTFLoader();
   loader.crossOrigin = "anonymous";
+  const tr = (key) => (window.I18n ? I18n.t(key) : key);
 
-  setStatus("Avatar yuklanmoqda…", "warn");
+  setStatus(tr("status.avatarLoading"), "warn");
 
   loader.load(
     url,
@@ -100,18 +101,17 @@ App.loadVRM = function (url, onDone) {
         App.vrm = vrm;
         frameAvatar(vrm); // model balandligiga qarab kamerani moslash
         tuneSpringBones(vrm, App.hairMode || "natural"); // soch clipping'ini kamaytirish
-        setStatus("Avatar tayyor", "ok");
+        setStatus(tr("status.avatarReady"), "ok");
         onDone && onDone(vrm);
       });
     },
     undefined,
     (err) => {
       console.error(err);
-      setStatus("Avatar yuklanmadi", "err");
+      setStatus(tr("status.avatarFailed"), "err");
       const es = document.getElementById("empty-state");
       if (es) es.classList.remove("hidden");
-      const msg =
-        "Avatar yuklanmadi. Internet aloqasini tekshiring yoki '.vrm fayl yuklash' orqali o'z modelingizni tanlang.";
+      const msg = tr("toast.avatarFail");
       if (window.toast) window.toast(msg, "err", 5000);
       else alert(msg);
     }

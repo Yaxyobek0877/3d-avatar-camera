@@ -232,12 +232,118 @@ input[type="range"]::-webkit-slider-thumb {
   background: #fff; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.4);
   border: 3px solid var(--accent);
 }
-select {
-  width: 100%; padding: 9px 11px; border-radius: var(--radius-sm);
-  background: rgba(255,255,255,.05); color: var(--fg);
-  border: 1px solid var(--line); font-size: 13px; cursor: pointer;
+/* ---------- Custom select (VkSelect) ---------- */
+.vk-select {
+  position: relative;
+  width: 100%;
 }
-select:focus { outline: none; border-color: var(--accent); }
+.vk-select__native {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.vk-select__trigger {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px 9px 12px; /* extra right padding so chevron is not flush */
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color .15s, background .15s;
+}
+.vk-select__trigger:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+.vk-select__trigger:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.vk-select.is-open .vk-select__trigger {
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.08);
+}
+.vk-select__value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vk-select__chevron {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-right: 2px; /* breathing room from the right edge */
+  color: var(--muted);
+  transition: transform .18s ease, color .15s;
+}
+.vk-select.is-open .vk-select__chevron {
+  transform: rotate(180deg);
+  color: var(--fg);
+}
+.vk-select__list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 30;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: var(--radius-sm);
+  background: #ffffff; /* light panel — needs dark option text for contrast */
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  max-height: 220px;
+  overflow-y: auto;
+}
+.vk-select__option {
+  padding: 9px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: #1e2430; /* high contrast on white */
+  cursor: pointer;
+  transition: background .12s, color .12s;
+}
+.vk-select__option:hover,
+.vk-select__option:focus {
+  background: #eef0ff; /* visible hover */
+  color: #2a1f6e;
+}
+.vk-select__option.is-selected {
+  background: #e4e8ff;
+  color: #3b2a9e;
+  font-weight: 600;
+}
+.vk-select__option.is-selected:hover {
+  background: #d9deff;
+}
+.vk-select__option.is-disabled {
+  opacity: 0.45;
+  cursor: default;
+  pointer-events: none;
+}
 
 /* ---------- Switch ---------- */
 .switch-row {

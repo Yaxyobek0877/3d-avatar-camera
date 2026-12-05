@@ -14,11 +14,11 @@
   <div id="empty-state">
     <div class="es-card">
       <div class="es-emoji">🎭</div>
-      <h2>Boshlaymizmi?</h2>
-      <p>Avv, avatar tanlang — keyin kamerani yoqasiz.</p>
+      <h2 data-i18n="empty.title">Boshlaymizmi?</h2>
+      <p data-i18n="empty.body">Avv, avatar tanlang — keyin kamerani yoqasiz.</p>
       <div class="es-actions">
-        <button id="es-sample" class="btn btn-primary">⬇ Namuna avatar</button>
-        <button id="es-load" class="btn btn-ghost">📁 O'z .vrm faylim</button>
+        <button id="es-sample" class="btn btn-primary" data-i18n="empty.sample">⬇ Namuna avatar</button>
+        <button id="es-load" class="btn btn-ghost" data-i18n="empty.load">📁 O'z .vrm faylim</button>
       </div>
     </div>
   </div>
@@ -27,18 +27,18 @@
   <div id="preview-wrap" class="hidden">
     <video id="video" playsinline muted></video>
     <canvas id="guides"></canvas>
-    <span class="preview-label">Kamera</span>
+    <span class="preview-label" data-i18n="preview.label">Kamera</span>
   </div>
 
   <!-- Debug HUD -->
-  <div id="hud" class="hidden">Kamerani yoqing…</div>
+  <div id="hud" class="hidden" data-i18n="hud.idle">Kamerani yoqing…</div>
 
   <!-- Suzuvchi tezkor panel -->
   <div id="quick-bar">
-    <button id="qb-panel" class="qb" title="Panelni ko'rsatish/yashirish">☰</button>
-    <button id="qb-mirror" class="qb active" title="Oyna effekti">🔄</button>
-    <button id="qb-clean" class="qb" title="Toza rejim (OBS uchun)">🎬</button>
-    <button id="qb-full" class="qb" title="To'liq ekran">⛶</button>
+    <button id="qb-panel" class="qb" data-i18n-title="title.panelToggle" title="Panelni ko'rsatish/yashirish">☰</button>
+    <button id="qb-mirror" class="qb active" data-i18n-title="title.mirror" title="Oyna effekti">🔄</button>
+    <button id="qb-clean" class="qb" data-i18n-title="title.clean" title="Toza rejim (OBS uchun)">🎬</button>
+    <button id="qb-full" class="qb" data-i18n-title="title.fullscreen" title="To'liq ekran">⛶</button>
   </div>
 </div>
 
@@ -48,9 +48,9 @@
     <div class="brand-mark">🎭</div>
     <div class="brand-text">
       <h1>VKamera</h1>
-      <span class="brand-sub">3D Avatar Studio</span>
+      <span class="brand-sub" data-i18n="brand.sub">3D Avatar Studio</span>
     </div>
-    <button id="panel-collapse" class="icon-btn" title="Panelni yig'ish">‹</button>
+    <button id="panel-collapse" class="icon-btn" data-i18n-title="title.panelCollapse" title="Panelni yig'ish">‹</button>
   </header>
 
   <div class="status-line">
@@ -58,113 +58,125 @@
   </div>
 
   <div class="panel-body">
+    <!-- Language -->
+    <section class="card">
+      <label class="field">
+        <span class="field-label" data-i18n="settings.language">Til</span>
+        <select id="sel-lang" class="vk-select" aria-label="Language">
+          <option value="uz">Oʻzbekcha</option>
+          <option value="en">English</option>
+          <option value="pt-BR">Português (Brasil)</option>
+        </select>
+      </label>
+    </section>
+
     <!-- 1 · Kuzatuv -->
     <section class="card">
-      <div class="card-head"><span class="card-ico">🎥</span> Kuzatuv</div>
+      <div class="card-head"><span class="card-ico">🎥</span> <span data-i18n="section.tracking">Kuzatuv</span></div>
       <button id="btn-start" class="btn btn-primary btn-lg">
-        <span class="play">▶</span> Kamerani yoqish
+        <span class="play">▶</span> <span data-i18n="camera.start">Kamerani yoqish</span>
       </button>
       <button id="btn-stop" class="btn btn-danger btn-lg" disabled>
-        <span class="rec"></span> To'xtatish
+        <span class="rec"></span> <span data-i18n="camera.stop">To'xtatish</span>
       </button>
 
       <div id="track-chips" class="chips">
-        <div class="chip" id="track-face"><span class="dot"></span> Yuz</div>
-        <div class="chip" id="track-pose"><span class="dot"></span> Tana</div>
-        <div class="chip" id="track-left"><span class="dot"></span> Chap qo'l</div>
-        <div class="chip" id="track-right"><span class="dot"></span> O'ng qo'l</div>
+        <div class="chip" id="track-face"><span class="dot"></span> <span data-i18n="track.face">Yuz</span></div>
+        <div class="chip" id="track-pose"><span class="dot"></span> <span data-i18n="track.pose">Tana</span></div>
+        <div class="chip" id="track-left"><span class="dot"></span> <span data-i18n="track.left">Chap qo'l</span></div>
+        <div class="chip" id="track-right"><span class="dot"></span> <span data-i18n="track.right">O'ng qo'l</span></div>
       </div>
 
       <label class="field">
-        <span class="field-label">Aniqlik</span>
-        <select id="sel-accuracy">
-          <option value="2" selected>Aniq (og'ir — tavsiya)</option>
-          <option value="1">Muvozanat</option>
-          <option value="0">Tez (sekin kompyuter uchun)</option>
+        <span class="field-label" data-i18n="accuracy.label">Aniqlik</span>
+        <select id="sel-accuracy" class="vk-select">
+          <option value="2" selected data-i18n="accuracy.high">Aniq (og'ir — tavsiya)</option>
+          <option value="1" data-i18n="accuracy.balanced">Muvozanat</option>
+          <option value="0" data-i18n="accuracy.fast">Tez (sekin kompyuter uchun)</option>
         </select>
       </label>
     </section>
 
     <!-- 2 · Avatar -->
     <section class="card">
-      <div class="card-head"><span class="card-ico">🧍</span> Avatar</div>
+      <div class="card-head"><span class="card-ico">🧍</span> <span data-i18n="section.avatar">Avatar</span></div>
       <div class="btn-row">
-        <button id="btn-load-vrm" class="btn">📁 .vrm yuklash</button>
-        <button id="btn-sample" class="btn">⬇ Namuna</button>
+        <button id="btn-load-vrm" class="btn" data-i18n="avatar.load">📁 .vrm yuklash</button>
+        <button id="btn-sample" class="btn" data-i18n="avatar.sample">⬇ Namuna</button>
       </div>
       <input type="file" id="file-vrm" accept=".vrm" hidden />
 
       <label class="field">
-        <span class="field-label">Yuz ifodasi kuchi <b id="exp-val">1.3</b></span>
+        <span class="field-label"><span data-i18n="avatar.expGain">Yuz ifodasi kuchi</span> <b id="exp-val">1.3</b></span>
         <input type="range" id="rng-exp" min="0.6" max="2.2" step="0.1" value="1.3" />
       </label>
 
       <label class="field">
-        <span class="field-label">Soch fizikasi</span>
-        <select id="sel-hair">
-          <option value="natural" selected>Tabiiy (clipping kam)</option>
-          <option value="locked">Qotirilgan (clipping yo'q)</option>
-          <option value="off">O'chirilgan</option>
+        <span class="field-label" data-i18n="avatar.hair">Soch fizikasi</span>
+        <select id="sel-hair" class="vk-select">
+          <option value="natural" selected data-i18n="hair.natural">Tabiiy (clipping kam)</option>
+          <option value="locked" data-i18n="hair.locked">Qotirilgan (clipping yo'q)</option>
+          <option value="off" data-i18n="hair.off">O'chirilgan</option>
         </select>
       </label>
-      <p class="hint">O'z avataringizni <a href="https://vroid.com/en/studio" target="_blank" rel="noreferrer">VRoid Studio</a>'da bepul yasang.</p>
+      <p class="hint" data-i18n-html="avatar.vroidHint">O'z avataringizni <a href="https://vroid.com/en/studio" target="_blank" rel="noreferrer">VRoid Studio</a>'da bepul yasang.</p>
     </section>
 
     <!-- 3 · Orqa fon -->
     <section class="card">
-      <div class="card-head"><span class="card-ico">🖼️</span> Orqa fon</div>
+      <div class="card-head"><span class="card-ico">🖼️</span> <span data-i18n="section.bg">Orqa fon</span></div>
       <div class="swatches" id="bg-swatches"></div>
       <div class="bg-controls">
         <label class="mini-field">
-          <span>Rang</span>
+          <span data-i18n="bg.color">Rang</span>
           <input type="color" id="bg-color" value="#0f8a3c" />
         </label>
-        <button id="btn-bg-image" class="btn btn-sm">🖼 Rasm</button>
+        <button id="btn-bg-image" class="btn btn-sm" data-i18n="bg.image">🖼 Rasm</button>
         <input type="file" id="file-bg" accept="image/*" hidden />
       </div>
       <label class="switch-row">
-        <span>Shaffof (OBS chroma key)</span>
+        <span data-i18n="bg.transparent">Shaffof (OBS chroma key)</span>
         <span class="switch"><input type="checkbox" id="chk-transparent" /><span class="track"></span></span>
       </label>
     </section>
 
     <!-- 4 · Ko'rsatish sozlamalari -->
     <section class="card">
-      <div class="card-head"><span class="card-ico">⚙️</span> Sozlamalar</div>
+      <div class="card-head"><span class="card-ico">⚙️</span> <span data-i18n="section.settings">Sozlamalar</span></div>
       <label class="switch-row">
-        <span>Oyna effekti (mirror)</span>
+        <span data-i18n="settings.mirror">Oyna effekti (mirror)</span>
         <span class="switch"><input type="checkbox" id="chk-mirror" checked /><span class="track"></span></span>
       </label>
       <label class="switch-row">
-        <span>Kameradagidek joylashuv</span>
+        <span data-i18n="settings.follow">Kameradagidek joylashuv</span>
         <span class="switch"><input type="checkbox" id="chk-follow" checked /><span class="track"></span></span>
       </label>
       <label class="switch-row">
-        <span>Kamera oynasi</span>
+        <span data-i18n="settings.preview">Kamera oynasi</span>
         <span class="switch"><input type="checkbox" id="chk-preview" /><span class="track"></span></span>
       </label>
       <label class="switch-row">
-        <span>Debug ma'lumot (HUD)</span>
+        <span data-i18n="settings.hud">Debug ma'lumot (HUD)</span>
         <span class="switch"><input type="checkbox" id="chk-hud" checked /><span class="track"></span></span>
       </label>
     </section>
 
     <!-- 5 · OBS -->
     <section class="card">
-      <div class="card-head"><span class="card-ico">📷</span> Virtual kamera (OBS)</div>
+      <div class="card-head"><span class="card-ico">📷</span> <span data-i18n="section.obs">Virtual kamera (OBS)</span></div>
       <ol class="steps">
-        <li>OBS Studio → <b>Window Capture</b> → shu brauzer</li>
-        <li>Toza ko'rinish: <kbd>C</kbd> yoki 🎬 tugma</li>
-        <li>Controls → <b>Start Virtual Camera</b></li>
-        <li>Zoom/Meet'da <b>OBS Virtual Camera</b>'ni tanlang</li>
+        <li data-i18n-html="obs.step1">OBS Studio → <b>Window Capture</b> → shu brauzer</li>
+        <li data-i18n-html="obs.step2">Toza ko'rinish: <kbd>C</kbd> yoki 🎬 tugma</li>
+        <li data-i18n-html="obs.step3">Controls → <b>Start Virtual Camera</b></li>
+        <li data-i18n-html="obs.step4">Zoom/Meet'da <b>OBS Virtual Camera</b>'ni tanlang</li>
       </ol>
-      <button id="btn-fullscreen" class="btn btn-sm">⛶ To'liq ekran</button>
+      <button id="btn-fullscreen" class="btn btn-sm" data-i18n="obs.fullscreen">⛶ To'liq ekran</button>
     </section>
   </div>
 </aside>
 
 <!-- Panel yopilganda ochish tugmasi -->
-<button id="panel-open" class="panel-open-btn" title="Panelni ochish">🎭</button>
+<button id="panel-open" class="panel-open-btn" data-i18n-title="title.panelOpen" title="Panelni ochish">🎭</button>
 
 <!-- Toast bildirishnomalar -->
 <div id="toasts"></div>
@@ -177,6 +189,13 @@
 <script src="https://unpkg.com/kalidokit@1.1.5/dist/kalidokit.umd.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/holistic@0.5.1675471629/holistic.js" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3/camera_utils.js" crossorigin="anonymous"></script>
+
+<!-- ============ i18n (before app code) ============ -->
+<script src="i18n/uz.js"></script>
+<script src="i18n/en.js"></script>
+<script src="i18n/pt-BR.js"></script>
+<script src="i18n/i18n.js"></script>
+<script src="ui-select.js"></script>
 
 <!-- ============ Ilova kodi ============ -->
 <script src="scene.js"></script>

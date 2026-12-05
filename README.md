@@ -99,6 +99,21 @@ Create a free `.vrm` avatar in a few minutes with
 [VRoid Studio](https://vroid.com/en/studio), export it, and load it with the
 **.vrm yuklash** button.
 
+## 🌐 Languages (i18n)
+
+UI strings live under `i18n/`. Supported locales: **uz** (fallback), **en**, **pt-BR**.
+
+- Pick a language in the panel dropdown (**Til / Language / Idioma**).
+- Choice is saved in `localStorage` (`vkamera-lang`).
+- First visit follows `navigator.language` when it matches a supported locale.
+
+| File | Role |
+|------|------|
+| `i18n/i18n.js` | `I18n.t` / `setLocale` / `apply` |
+| `i18n/uz.js` | Uzbek catalog (default) |
+| `i18n/en.js` | English catalog |
+| `i18n/pt-BR.js` | Brazilian Portuguese catalog |
+
 ## 🗂️ Project structure
 
 | File | Responsibility |
@@ -108,6 +123,8 @@ Create a free `.vrm` avatar in a few minutes with
 | `scene.js`   | three.js scene, VRM loading, background, hair physics |
 | `rig.js`     | Landmarks → VRM bones/expressions (partial-visibility logic) |
 | `app.js`     | Camera, MediaPipe Holistic, UI wiring |
+| `i18n/`      | Locale catalogs + tiny i18n helper |
+| `ui-select.js` | Shared custom `<select>` (VkSelect) |
 | `start.bat`  | One-click local server + browser (Windows) |
 
 ## 🛠️ Tech stack
