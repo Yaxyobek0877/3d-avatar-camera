@@ -62,6 +62,7 @@ const chipEls = {
   left: document.getElementById("track-left"),
   right: document.getElementById("track-right"),
 };
+const t = (key) => (window.I18n ? I18n.t(key) : key);
 function updateTracking() {
   const d = App.detect || {};
   for (const k in chipEls) chipEls[k].classList.toggle("on", !!d[k]);
@@ -69,10 +70,10 @@ function updateTracking() {
     const cell = (label, on) =>
       `${label} <span class="${on ? "ok" : "no"}">${on ? "✓" : "✗"}</span>`;
     hud.innerHTML = [
-      cell("Yuz", d.face),
-      cell("Tana", d.pose),
-      cell("Chap qo'l", d.left),
-      cell("O'ng qo'l", d.right),
+      cell(t("track.face"), d.face),
+      cell(t("track.pose"), d.pose),
+      cell(t("track.left"), d.left),
+      cell(t("track.right"), d.right),
     ].join(" · ");
   }
 }
@@ -80,7 +81,7 @@ function updateTracking() {
 /* ---------------------- Kamerani boshlash ---------------------- */
 async function startCamera() {
   if (running) return;
-  setStatus("Kamera ochilmoqda…", "warn");
+  setStatus(t("status.opening"), "warn");
 
   if (!holistic) holistic = createHolistic();
   if (App.resetFraming) App.resetFraming(); // neytral o'lchamni qayta kalibrlash
@@ -95,21 +96,21 @@ async function startCamera() {
     });
     await camera.start();
     running = true;
-    setStatus("Kuzatuv ishlayapti", "ok");
+    setStatus(t("status.tracking"), "ok");
     document.body.classList.add("tracking");
     document.getElementById("btn-stop").disabled = false;
-    toast("Kamera yoqildi — harakatlaning! 🎬", "ok");
+    toast(t("toast.cameraOn"), "ok");
   } catch (err) {
     console.error(err);
-    setStatus("Kameraga ruxsat berilmadi", "err");
-    toast("Kameraga kirish rad etildi. Brauzer sozlamalaridan ruxsat bering.", "err", 5000);
+    setStatus(t("status.denied"), "err");
+    toast(t("toast.cameraDenied"), "err", 5000);
   }
 }
 
 function stopCamera() {
   if (camera) camera.stop();
   running = false;
-  setStatus("To'xtatildi", "warn");
+  setStatus(t("status.stopped"), "warn");
   document.body.classList.remove("tracking");
   document.getElementById("btn-start").disabled = false;
   for (const k in chipEls) chipEls[k].classList.remove("on");
@@ -158,7 +159,7 @@ previewWrap.classList.add("mirror"); // default: mirror yoqilgan
 function loadAvatar(url) {
   App.loadVRM(url, () => {
     $("empty-state").classList.add("hidden");
-    toast("Avatar tayyor ✓", "ok");
+    toast(t("toast.avatarReady"), "ok");
   });
 }
 const pickVrm = () => $("file-vrm").click();
@@ -185,7 +186,7 @@ $("sel-accuracy").onchange = (e) => {
   App.modelComplexity = parseInt(e.target.value, 10);
   if (holistic) {
     holistic.setOptions({ modelComplexity: App.modelComplexity });
-    toast("Aniqlik o'zgartirildi", "ok", 1800);
+    toast(t("toast.accuracy"), "ok", 1800);
   }
 };
 
@@ -201,19 +202,26 @@ $("chk-hud").onchange = (e) => hud.classList.toggle("hidden", !e.target.checked)
 
 // Orqa fon — tayyor ranglar/gradientlar
 const SWATCHES = [
-  { label: "Yashil (chroma)", css: "#0f8a3c" },
-  { label: "Ko'k (chroma)", css: "#1f5fd8" },
-  { label: "Kunbotar", css: "linear-gradient(135deg,#ff7e5f,#feb47b)" },
-  { label: "Tun", css: "linear-gradient(160deg,#0f2027,#203a43,#2c5364)" },
-  { label: "Neon", css: "linear-gradient(135deg,#7b2ff7,#f107a3)" },
-  { label: "Studiya", css: "radial-gradient(circle at 50% 30%,#3a3f4b,#12141a)" },
+  { labelKey: "swatch.green", css: "#0f8a3c" },
+  { labelKey: "swatch.blue", css: "#1f5fd8" },
+  { labelKey: "swatch.sunset", css: "linear-gradient(135deg,#ff7e5f,#feb47b)" },
+  { labelKey: "swatch.night", css: "linear-gradient(160deg,#0f2027,#203a43,#2c5364)" },
+  { labelKey: "swatch.neon", css: "linear-gradient(135deg,#7b2ff7,#f107a3)" },
+  { labelKey: "swatch.studio", css: "radial-gradient(circle at 50% 30%,#3a3f4b,#12141a)" },
 ];
 const swWrap = $("bg-swatches");
+function refreshSwatchTitles() {
+  swWrap.querySelectorAll(".sw").forEach((el) => {
+    const key = el.dataset.labelKey;
+    if (key) el.title = t(key);
+  });
+}
 SWATCHES.forEach((s, i) => {
   const el = document.createElement("div");
   el.className = "sw";
   el.style.background = s.css;
-  el.title = s.label;
+  el.dataset.labelKey = s.labelKey;
+  el.title = t(s.labelKey);
   el.onclick = () => {
     document.querySelectorAll(".sw").forEach((x) => x.classList.remove("active"));
     el.classList.add("active");
@@ -263,7 +271,7 @@ $("qb-panel").onclick = () => document.body.classList.toggle("panel-hidden");
 // Toza rejim (OBS uchun barcha boshqaruvni yashirish)
 const toggleClean = () => {
   const on = document.body.classList.toggle("clean");
-  if (on) toast("Toza rejim — chiqish uchun C bosing", "", 2500);
+  if (on) toast(t("toast.clean"), "", 2500);
 };
 $("qb-clean").onclick = toggleClean;
 
@@ -281,4 +289,23 @@ window.addEventListener("keydown", (e) => {
     toggleClean();
 });
 
-setStatus("Tayyor — kamerani yoqing", "warn");
+/* ---------------------- i18n + custom selects ---------------------- */
+if (window.I18n) {
+  const langSel = $("sel-lang");
+  if (langSel) {
+    langSel.value = I18n.getLocale();
+    langSel.onchange = () => I18n.setLocale(langSel.value);
+  }
+  I18n.apply();
+  window.addEventListener("vkamera:locale", () => {
+    // Rebuild option labels inside custom selects after i18n rewrite.
+    if (window.VkSelect) VkSelect.refreshAll();
+    refreshSwatchTitles();
+    if (running) setStatus(t("status.tracking"), "ok");
+    else setStatus(t("status.ready"), "warn");
+    updateTracking();
+  });
+}
+if (window.VkSelect) VkSelect.enhanceAll();
+
+setStatus(t("status.ready"), "warn");
